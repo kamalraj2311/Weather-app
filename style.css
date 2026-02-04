@@ -1,0 +1,282 @@
+* {
+  box-sizing: border-box;
+  font-family: "'Poppins', sans-serif";
+}
+
+/* ===== BODY ===== */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.4s;
+}
+
+/* Weather backgrounds */
+body.sunny {
+  background: linear-gradient(135deg, #fceabb, #f8b500);
+}
+body.cloudy {
+  background: linear-gradient(135deg, #bdc3c7, #2c3e50);
+}
+body.rainy {
+  background: linear-gradient(135deg, #4b79a1, #283e51);
+}
+
+/* Dark mode background */
+body.dark {
+  background: linear-gradient(135deg, #0f2027, #203a43);
+  color: #eaeaea;
+}
+
+/* ===== CARD ===== */
+.weather-app {
+  width: 380px;
+  padding: 25px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  animation: fadeIn 0.6s ease;
+}
+
+body.dark .weather-app {
+  background: rgba(30, 30, 30, 0.95);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== HEADER ===== */
+.app-header {
+  text-align: center;
+}
+
+.app-header h1 {
+  margin-bottom: 5px;
+}
+
+/* ===== SEARCH BAR ===== */
+.top-bar {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.top-bar input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+}
+
+.top-bar button {
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background: #4facfe;
+  color: white;
+}
+
+/* ===== LOCATION BUTTON ===== */
+.location-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  background: #eee;
+  cursor: pointer;
+}
+
+/* ===== LOADER ===== */
+.loader {
+  width: 45px;
+  height: 45px;
+  margin: 20px auto;
+  border: 5px solid #ddd;
+  border-top: 5px solid #4facfe;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== UTILS ===== */
+.hidden {
+  display: none;
+}
+
+/* ===== ERROR ===== */
+.error {
+  background: #ffe5e5;
+  color: #d60000;
+  padding: 10px;
+  border-radius: 12px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* ===== CONTENT ===== */
+.empty-state {
+  text-align: center;
+  color: #777;
+}
+
+#condition img {
+  width: 80px;
+}
+
+#temp {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+/* ===== HIGHLIGHTS ===== */
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.highlight {
+  background: #f4f6fb;
+  padding: 10px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+/* ===== FORECAST ===== */
+.forecast {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  overflow-x: auto;
+}
+
+.forecast div {
+  min-width: 110px;
+  background: #f2f2f2;
+  padding: 10px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+/* ===== FOOTER ===== */
+.app-footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+/* =========================
+   DARK MODE OVERRIDES
+========================= */
+
+body.dark input {
+  background: #2a2a2a;
+  color: #fff;
+  border: 1px solid #444;
+}
+
+body.dark .location-btn {
+  background: #2a2a2a;
+  color: #fff;
+}
+
+body.dark .highlight {
+  background: #262626;
+  color: #eee;
+}
+
+body.dark .forecast div {
+  background: #262626;
+  color: #eee;
+}
+
+body.dark .error {
+  background: #3a1e1e;
+  color: #ff9b9b;
+}
+
+body.dark .empty-state {
+  color: #aaa;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+/* Tablets & small laptops */
+@media (max-width: 768px) {
+  .weather-app {
+    width: 90%;
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  #temp {
+    font-size: 28px;
+  }
+
+  .highlights {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 480px) {
+  body {
+    padding: 15px;
+    align-items: flex-start;
+  }
+
+  .weather-app {
+    width: 100%;
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .app-header h1 {
+    font-size: 20px;
+  }
+
+  .top-bar {
+    flex-direction: column;
+  }
+
+  .top-bar input,
+  .top-bar button {
+    width: 100%;
+  }
+
+  #temp {
+    font-size: 26px;
+  }
+
+  .highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .forecast {
+    gap: 8px;
+  }
+
+  .forecast div {
+    min-width: 95px;
+    font-size: 12px;
+  }
+
+  .app-footer {
+    font-size: 12px;
+  }
+}

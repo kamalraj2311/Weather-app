@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="image.png">
+</head>
+<body>
+
+<main class="weather-app">
+
+  <header class="app-header">
+    <h1>🌦️ Weather App</h1>
+    <p>Real-time weather forecast</p>
+  </header>
+
+  <section class="search-section">
+    <div class="top-bar">
+      <input type="text" id="city" placeholder="Enter city name">
+      <button onclick="searchWeather()">🔍</button>
+      <button id="themeToggle">🌙</button>
+    </div>
+
+    <button class="location-btn" onclick="getLocationWeather()">
+      📍 Use My Location
+    </button>
+  </section>
+
+  <section class="status">
+    <div id="loader" class="loader hidden"></div>
+    <p id="error" class="error hidden"></p>
+  </section>
+
+  <section id="result" class="hidden">
+    <p class="empty-state">🔍 Search for a city to see weather</p>
+
+    <h2 id="location"></h2>
+
+    <div id="condition"></div>
+    <p id="temp"></p>
+
+    <div class="highlights">
+      <div class="highlight">
+        <span>🌡️ Feels Like</span>
+        <p id="feels">-- °C</p>
+      </div>
+      <div class="highlight">
+        <span>📊 Pressure</span>
+        <p id="pressure">-- hPa</p>
+      </div>
+      <div class="highlight">
+        <span>👁️ Visibility</span>
+        <p id="visibility">-- km</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="forecast-section">
+    <h3 id="forecastTitle" class="hidden">5-Day Forecast</h3>
+    <div id="forecast" class="forecast"></div>
+  </section>
+
+  <footer class="app-footer">
+    <p>Powered by OpenWeatherMap</p>
+    <p>Built with HTML, CSS & JavaScript</p>
+  </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
